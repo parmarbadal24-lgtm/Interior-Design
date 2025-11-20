@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Company / Your Name — Website</title>
+  <meta name="description" content="Simple responsive website template" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8; --text:#e6eef6;
+      --radius:12px; --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,#071029 0%,var(--bg) 100%); color:var(--text);
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{max-width:var(--maxw); margin:36px auto; padding:24px;}
+    header{display:flex; align-items:center; justify-content:space-between; gap:16px;}
+    .brand{display:flex;align-items:center; gap:12px;}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800;color:#031024}
+    nav{display:flex;gap:16px; align-items:center}
+    a.navlink{color:var(--muted); text-decoration:none; font-weight:600}
+    .hero{display:grid; grid-template-columns:1fr 360px; gap:28px; align-items:start; margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:20px; border-radius:var(--radius); box-shadow: 0 6px 28px rgba(2,6,23,0.6);}
+    h1{margin:0 0 8px 0; font-size:28px;}
+    p.lead{color:var(--muted); margin:0 0 18px 0;}
+    .cta{display:flex; gap:12px; margin-top:14px;}
+    .btn{padding:10px 14px; border-radius:10px; border:0; cursor:pointer; font-weight:700}
+    .btn-primary{background:var(--accent); color:#022; box-shadow:0 6px 20px rgba(6,182,212,0.12)}
+    .btn-ghost{background:transparent; color:var(--text); border:1px solid rgba(255,255,255,0.04)}
+    .features{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+    .feat{padding:12px; background:rgba(255,255,255,0.02); border-radius:10px; text-align:center; color:var(--muted)}
+    .right-card img{width:100%;border-radius:8px; display:block}
+    section{margin-top:28px}
+    .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+    .portfolio{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:12px}
+    .port-item{height:120px; border-radius:10px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); display:flex;align-items:center;justify-content:center;color:var(--muted); font-weight:600}
+    footer{margin-top:30px; text-align:center; color:var(--muted); font-size:14px}
+    /* contact form */
+    form.contact{display:flex; flex-direction:column; gap:10px}
+    input, textarea{background:transparent;border:1px solid rgba(255,255,255,0.05); color:var(--text); padding:10px; border-radius:8px}
+    textarea{min-height:120px; resize:vertical}
+    .small{font-size:13px; color:var(--muted)}
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr; }
+      .features{grid-template-columns:repeat(2,1fr)}
+      .portfolio{grid-template-columns:repeat(2,1fr)}
+      .grid-2{grid-template-columns:1fr}
+    }
+    @media (max-width:480px){
+      .features{grid-template-columns:1fr}
+      .portfolio{grid-template-columns:1fr}
+      header{flex-direction:column; align-items:flex-start; gap:12px}
+      .logo{width:40px;height:40px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">YN</div>
+        <div>
+          <div style="font-weight:800">YourName</div>
+          <div class="small">Web design • Development</div>
+        </div>
+      </div>
+      <nav>
+        <a class="navlink" href="#services">Services</a>
+        <a class="navlink" href="#portfolio">Portfolio</a>
+        <a class="navlink" href="#contact">Contact</a>
+        <a class="navlink" href="#pay">Pay Advance</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <div>
+        <div class="card">
+          <h1>Asthetic shoes</h1>
+          <div class="cta">
+            <button class="btn btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+            <a href="#pay" class="btn btn-ghost">Pay Advance</a>
+          </div>
+
+          <div class="features" aria-hidden="true" style="margin-top:18px">
+            <div class="feat">Responsive</div>
+            <div class="feat">SEO-friendly</div>
+            <div class="feat">Fast</div>
+          </div>
+        </div>
+
+        <section id="services">
+          <h2 style="margin:12px 0 8px 0">Services</h2>
+          <div class="grid-2">
+            <div class="card">
+              <h3>Design & UI</h3>
+              <p class="small">Custom design, style guide, and responsive layouts.</p>
+            </div>
+            <div class="card">
+              <h3>Development</h3>
+              <p class="small">Static sites, CMS integration, forms and payment setup.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="portfolio">
+          <h2 style="margin:12px 0 8px 0">Portfolio</h2>
+          <div class="portfolio">
+            <div class="port-item">Project A</div>
+            <div class="port-item">Project B</div>
+            <div class="port-item">Project C</div>
+          </div>
+        </section>
+
+        <section id="contact">
+          <h2 style="margin:12px 0 8px 0">Contact</h2>
+          <div class="card">
+            <form class="contact" id="contactForm" action="https://formspree.io/f/your-form-id" method="POST" onsubmit="onContactSubmit(event)">
+              <input type="text" name="name" placeholder="Aapka naam" required>
+              <input type="email" name="_replyto" placeholder="Email" required>
+              <input type="text" name="subject" placeholder="Subject">
+              <textarea name="message" placeholder="Message" required></textarea>
+              <div style="display:flex; gap:8px; align-items:center;">
+                <button type="submit" class="btn btn-primary">Send Message</button>
+                <div class="small">Ya direct chat karein: <strong>+91 98X-XXX-XXXX</strong></div>
+              </div>
+              <input type="hidden" name="_subject" value="New website inquiry">
+            </form>
+          </div>
+        </section>
+
+        <footer>
+          © <span id="yr"></span> YourName • Built with ❤️
+        </footer>
+      </div>
+
+      <aside class="right-card">
+        <div class="card" style="padding:14px;">
+          <img src="https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="screenshot">
+          <h3 style="margin-top:12px">Ready to start?</h3>
+          <p class="small">Send project details or pay advance to reserve time slot.</p>
+
+          <div id="pay" style="margin-top:10px;">
+            <div style="display:flex; gap:8px; flex-direction:column;">
+              <!-- PayPal simple link (replace with your PayPal.Me link) -->
+              <a href="https://paypal.me/yourname/50" target="_blank" class="btn btn-primary" style="text-align:center; display:block">Pay ₹50 Advance (PayPal)</a>
+
+              <!-- Stripe Checkout: placeholder button that directs to a 'checkout' route you must implement -->
+              <button class="btn btn-ghost" onclick="stripeCheckout()">Pay with Card (Stripe)</button>
+
+              <div class="small" style="margin-top:8px">Note: Replace PayPal/Stripe links with your account. If you want, I can integrate real checkout for you.</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // small helpers
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    function onContactSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      // Basic client-side UX — sends using fetch to Formspree (replace action attribute with your endpoint)
+      fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      }).then(res => {
+        if(res.ok){
+          alert('Message sent — thank you! I will respond soon.');
+          form.reset();
+        } else {
+          alert('There was a problem sending the message. You can also email me directly.');
+        }
+      }).catch(err=>{
+        alert('Network error — please try again or email directly.');
+      });
+    }
+
+    function stripeCheckout(){
+      // Placeholder - real Stripe Checkout requires server session creation.
+      alert('Stripe Checkout requires server-side setup. I can provide code to integrate Stripe Checkout if you want.');
+      // You can redirect users to your Stripe Checkout session URL here when available:
+      // window.location.href = 'https://your-server.com/create-checkout-session';
+    }
+  </script>
+</body>
+</html>

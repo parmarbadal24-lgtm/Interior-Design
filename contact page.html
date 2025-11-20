@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamSpace Interiors - Contact</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;}
+        body{background:#f4f4f4;}
+        header{background:#111;color:#fff;padding:20px 0;}
+        .container{width:90%;margin:0 auto;}
+        .logo{text-align:center;font-size:32px;font-weight:700;}
+        nav{text-align:center;margin-top:10px;}
+        nav a{color:#fff;text-decoration:none;margin:0 15px;font-size:16px;font-weight:500;}
+        nav a:hover{color:#ffb347;}
+
+        .contact-section{
+            padding:60px 0;
+        }
+        h1{text-align:center;color:#333;margin-bottom:10px;font-size:32px;}
+        p.top-text{text-align:center;color:#666;margin-bottom:30px;}
+        .contact-grid{
+            display:flex;
+            flex-wrap:wrap;
+            gap:30px;
+            margin-top:20px;
+        }
+        .contact-form, .contact-info{
+            flex:1;
+            min-width:280px;
+            background:#fff;
+            padding:25px;
+            border-radius:12px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.08);
+        }
+        label{display:block;margin-bottom:5px;color:#444;font-size:14px;}
+        input, textarea{
+            width:100%;
+            padding:10px;
+            margin-bottom:15px;
+            border-radius:6px;
+            border:1px solid #ccc;
+            font-size:14px;
+        }
+        textarea{resize:vertical;min-height:100px;}
+        button{
+            padding:10px 25px;
+            background:#ffb347;
+            border:none;
+            border-radius:20px;
+            font-size:15px;
+            cursor:pointer;
+        }
+        button:hover{opacity:0.9;}
+        .contact-info h3{margin-bottom:10px;color:#333;}
+        .contact-info p{color:#555;margin-bottom:8px;font-size:14px;}
+        footer{background:#111;color:#fff;text-align:center;padding:15px 0;margin-top:40px;}
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">DreamSpace Interiors</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="review.html">Review</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<section class="contact-section">
+    <div class="container">
+        <h1>Contact Us</h1>
+        <p class="top-text">Apne project ke baare me batayein – hum jaldi hi aapse contact karenge.</p>
+
+        <div class="contact-grid">
+            <div class="contact-form">
+                <form>
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your name">
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter your email">
+
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" placeholder="Enter your phone number">
+
+                    <label for="message">Message / Project Details</label>
+                    <textarea id="message" placeholder="Write your message here..."></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+
+            <div class="contact-info">
+                <h3>Studio Address</h3>
+                <p>DreamSpace Interiors Studio,</p>
+                <p>2nd Floor, City Center Mall,</p>
+                <p>Ahmedabad, Gujarat - 380001</p>
+
+                <h3 style="margin-top:18px;">Call / Email</h3>
+                <p>Phone: +91 98765 43210</p>
+                <p>Email: info@dreamspaceinteriors.com</p>
+
+                <h3 style="margin-top:18px;">Working Hours</h3>
+                <p>Mon - Sat : 10:00 AM to 7:00 PM</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2025 DreamSpace Interiors. All rights reserved.
+</footer>
+
+</body>
+</html>

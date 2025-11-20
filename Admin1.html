@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interior Design Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    body{
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #f6f7fb;
+      color: #222;
+    }
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 230px;
+      height: 100vh;
+      background: #222b45;
+      color: #fff;
+      padding: 2rem 1rem;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .sidebar h2 {
+      margin: 0 0 2rem 0;
+      font-size: 2rem;
+      letter-spacing: 2px;
+      text-align: center;
+    }
+    .nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      flex: 1;
+    }
+    .nav li {
+      margin-bottom: 1.5rem;
+    }
+    .nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: color 0.2s;
+    }
+    .nav a:hover,
+    .nav a.active {
+      color: #13c6d3;
+    }
+    .sidebar .logout {
+      margin-top: auto;
+      text-align: center;
+    }
+    .sidebar .logout a {
+      color: #fff;
+      text-decoration: none;
+      background: #13c6d3;
+      padding: 0.5rem 1.2rem;
+      border-radius: 5px;
+      font-weight: 700;
+      transition: background 0.2s;
+    }
+    .sidebar .logout a:hover {
+      background: #10a5af;
+    }
+    .main {
+      margin-left: 230px;
+      padding: 2.5rem 2rem;
+      min-height: 100vh;
+    }
+    .dashboard-header {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1.7rem;
+      color: #222b45;
+    }
+    .cards {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #222b4520;
+      padding: 1.3rem 2rem;
+      flex: 1 1 220px;
+      min-width: 200px;
+    }
+    .card h3 {
+      margin: 0 0 0.7rem 0;
+      font-size: 1.2rem;
+      color: #13c6d3;
+    }
+    .card p {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #222b45;
+    }
+    table {
+      width: 100%;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #222b4520;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+    }
+    th, td {
+      padding: 1rem;
+      text-align: left;
+    }
+    th {
+      background: #f1f3f9;
+      color: #111;
+      font-size: 1.05rem;
+    }
+    tr:not(:last-child) {
+      border-bottom: 1px solid #eee;
+    }
+
+    /* Designers Section */
+    .designers-section {
+      margin-top: 3rem;
+    }
+    .designer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .designer-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px #222b4520;
+      width: 220px;
+      text-align: center;
+      padding: 1.2rem;
+      transition: transform 0.3s;
+    }
+    .designer-card:hover {
+      transform: translateY(-5px);
+    }
+    .designer-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    .designer-card h3 {
+      margin: 0.5rem 0;
+      color: #222b45;
+    }
+    .designer-card p {
+      color: #13c6d3;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Clients Section */
+    .clients-section {
+      margin-top: 3rem;
+    }
+
+    /* Settings Section */
+    .settings-section {
+      margin-top: 3rem;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #222b4520;
+      max-width: 600px;
+    }
+    .settings-section h2 {
+      color: #222b45;
+      margin-bottom: 1rem;
+    }
+    .settings-section label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #222b45;
+    }
+    .settings-section input,
+    .settings-section select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      margin-top: 0.5rem;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .settings-section button {
+      margin-top: 1.5rem;
+      background: #13c6d3;
+      color: #fff;
+      border: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 5px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .settings-section button:hover {
+      background: #10a5af;
+    }
+
+    @media (max-width: 800px) {
+      .main { padding: 1.2rem 0.7rem; }
+      .cards { flex-direction: column; gap: 1.2rem; }
+      .sidebar { width: 100vw; height: auto; position: static; flex-direction: row; gap: 1rem; padding: 1rem 0.5rem; }
+      .main { margin-left: 0; }
+      .designer-grid { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>DesignAdmin</h2>
+    <ul class="nav">
+      <li><a href="#" class="active">Dashboard</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#designers">Designers</a></li>
+      <li><a href="#clients">Clients</a></li>
+      <li><a href="#settings">Settings</a></li>
+    </ul>
+    <div class="logout">
+      <a href="#">Logout</a>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="dashboard-header">Admin Dashboard</div>
+
+    <!-- Cards -->
+    <div class="cards">
+      <div class="card"><h3>Total Projects</h3><p>18</p></div>
+      <div class="card"><h3>Active Designers</h3><p>7</p></div>
+      <div class="card"><h3>Clients</h3><p>24</p></div>
+      <div class="card"><h3>Pending Tasks</h3><p>5</p></div>
+    </div>
+
+    <!-- Projects Table -->
+    <h2 style="margin-bottom:1rem;color:#222b45;">Recent Projects</h2>
+    <table>
+      <thead>
+        <tr><th>Project</th><th>Designer</th><th>Status</th><th>Client</th><th>Deadline</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Modern Loft</td><td>Sarah Lee</td><td><span style="color:green;font-weight:bold">Ongoing</span></td><td>John Smith</td><td>2025-10-01</td></tr>
+        <tr><td>Classic Villa</td><td>Mike Brown</td><td><span style="color:orange;font-weight:bold">Pending</span></td><td>Olivia White</td><td>2025-10-15</td></tr>
+        <tr><td>Minimal Apartment</td><td>Priya Kaur</td><td><span style="color:green;font-weight:bold">Ongoing</span></td><td>Daniel Lee</td><td>2025-09-30</td></tr>
+        <tr><td>Luxury Office</td><td>Ahmed Zaki</td><td><span style="color:red;font-weight:bold">Delayed</span></td><td>Fatima Noor</td><td>2025-09-28</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Team Messages -->
+    <h2 style="margin-bottom:1rem;color:#222b45;">Team Messages</h2>
+    <table>
+      <thead><tr><th>From</th><th>Message</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Sarah Lee</td><td>Client approved the new living room layout.</td><td>1 hour ago</td></tr>
+        <tr><td>Mike Brown</td><td>Awaiting feedback on the kitchen design.</td><td>3 hours ago</td></tr>
+        <tr><td>Priya Kaur</td><td>Material samples delivered for review.</td><td>Today</td></tr>
+      </tbody>
+    </table>
+
+    <!-- Designers Section -->
+    <div id="designers" class="designers-section">
+      <h2 style="margin-bottom:1rem;color:#222b45;">Our Designers</h2>
+      <div class="designer-grid">
+        <div class="designer-card"><img src="https://i.imgur.com/L9vZ9G6.jpg"><h3>Sarah Lee</h3><p>Modern Interiors</p></div>
+        <div class="designer-card"><img src="https://i.imgur.com/1s6QvXv.jpg"><h3>Mike Brown</h3><p>Classic Design</p></div>
+        <div class="designer-card"><img src="https://i.imgur.com/6Wxzj3F.jpg"><h3>Priya Kaur</h3><p>Minimalist Spaces</p></div>
+        <div class="designer-card"><img src="https://i.imgur.com/AT7vXkI.jpg"><h3>Ahmed Zaki</h3><p>Luxury Concepts</p></div>
+      </div>
+    </div>
+
+    <!-- Clients Section -->
+    <div id="clients" class="clients-section">
+      <h2 style="margin-bottom:1rem;color:#222b45;">Client Records</h2>
+      <table>
+        <thead><tr><th>Client Name</th><th>Email</th><th>Phone</th><th>Location</th><th>Active Project</th></tr></thead>
+        <tbody>
+          <tr><td>John Smith</td><td>johnsmith@email.com</td><td>+91 9876543210</td><td>Mumbai</td><td>Modern Loft</td></tr>
+          <tr><td>Olivia White</td><td>olivia.white@email.com</td><td>+91 9123456780</td><td>Delhi</td><td>Classic Villa</td></tr>
+          <tr><td>Daniel Lee</td><td>daniel.lee@email.com</td><td>+91 9988776655</td><td>Bangalore</td><td>Minimal Apartment</td></tr>
+          <tr><td>Fatima Noor</td><td>fatima.noor@email.com</td><td>+91 9090909090</td><td>Hyderabad</td><td>Luxury Office</td></tr>
+          <tr><td>Arjun Patel</td><td>arjun.patel@email.com</td><td>+91 9800000000</td><td>Ahmedabad</td><td>Studio Redesign</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Settings Section -->
+    <div id="settings" class="settings-section">
+      <h2>Settings</h2>
+      <form>
+        <label for="adminName">Admin Name</label>
+        <input type="text" id="adminName" placeholder="Enter your name">
+
+        <label for="adminEmail">Email</label>
+        <input type="email" id="adminEmail" placeholder="Enter your email">
+
+        <label for="adminPassword">Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter new password">
+
+        <label for="themeSelect">Theme</label>
+        <select id="themeSelect">
+          <option>Light</option>
+          <option>Dark</option>
+        </select>
+
+        <button type="submit">Save Changes</button>
+      </form>
+    </div>
+
+  </div>
+</body>
+</html>
